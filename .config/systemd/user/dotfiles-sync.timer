@@ -1,0 +1,13 @@
+[Unit]
+Description=Sync dotfiles every 15 minutes
+
+[Timer]
+# Run 5 minutes after boot (gives network time to come up)
+OnBootSec=5min
+# Then every 15 minutes after last run
+OnUnitActiveSec=15min
+# If a trigger was missed (e.g. laptop was asleep), run once on wake
+Persistent=true
+
+[Install]
+WantedBy=timers.target

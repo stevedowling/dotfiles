@@ -1,0 +1,8 @@
+[Unit]
+Description=Sync dotfiles to GitHub
+# Only attempt to push if network is up; commit still happens regardless
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/dotfiles-sync.sh
