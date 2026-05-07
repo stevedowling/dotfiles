@@ -1,0 +1,6 @@
+[user]
+	name = Steve Dowling
+
+[include]
+    path = ~/.gitconfig.local
+
