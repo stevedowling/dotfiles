@@ -4,3 +4,28 @@
 [include]
     path = ~/.gitconfig.local
 
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = true
+
+[push]
+    autoSetupRemote = true
+
+[core]
+    editor = nano
+
+[diff]
+    colorMoved = default
+
+[merge]
+    conflictstyle = zdiff3
+
+[alias]
+    ac = !git add -u && git commit -m
+    st  = status
+    co  = checkout
+    br  = branch
+    lol = log --oneline --graph --decorate --all
+    undo = reset HEAD~1 --mixed
