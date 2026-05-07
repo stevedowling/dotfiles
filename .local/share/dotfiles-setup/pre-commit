@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-pre-commit run --config ~/.pre-commit-config.yaml --from-ref HEAD --to-ref HEAD
+pre-commit run --config "$HOME/.pre-commit-config.yaml"
