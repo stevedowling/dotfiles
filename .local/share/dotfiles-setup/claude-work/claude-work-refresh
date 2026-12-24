@@ -1,0 +1,24 @@
+#!/bin/bash
+# Rebuild the Claude Work copy after a Claude Desktop update.
+set -euo pipefail
+
+H=/home/steve
+dst="$H/.local/lib/claude-work"
+apps="$H/.local/share/applications"
+
+if pgrep -f "$dst/claude-work" >/dev/null; then
+   echo "Claude Work is running: quit it, then run claude-work-refresh"
+   exit 0
+fi
+
+rm -rf "$dst.new"
+cp -a /usr/lib/claude-desktop "$dst.new"
+mv "$dst.new/claude-desktop" "$dst.new/claude-work"
+cp "$H/.local/share/icons/claude-work.png" "$dst.new/resources/icon.png"
+rm -rf "$dst"
+mv "$dst.new" "$dst"
+
+cp /usr/share/applications/com.anthropic.Claude.desktop "$apps/"
+sed -i '/^StartupWMClass=/d' "$apps/com.anthropic.Claude.desktop"
+
+echo "Claude Work refreshed"

@@ -1,8 +1,0 @@
-[Unit]
-Description=Sync dotfiles to GitHub
-After=network-online.target
-
-[Service]
-Type=oneshot
-Environment="SSH_AUTH_SOCK=/home/steve/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock"
-ExecStart=%h/.local/bin/dotfiles-sync.sh
