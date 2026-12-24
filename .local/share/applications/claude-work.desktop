@@ -1,0 +1,29 @@
+[Desktop Entry]
+Actions=NewChat;NewCode;
+Categories=Utility;Development;
+Comment=Desktop application for Claude.ai
+Exec=/home/steve/.local/lib/claude-work/claude-work --user-data-dir=/home/steve/.config/Claude-work --ozone-platform=x11 %u
+StartupWMClass=claude-work
+Icon=/home/steve/.local/share/icons/claude-work.png
+GenericName=AI Assistant
+Keywords=AI;Chat;Assistant;Claude;Code;LLM;
+MimeType=x-scheme-handler/claude;application/vnd.anthropic.mcpb;application/vnd.anthropic.skill;
+Name=Claude Work
+NoDisplay=false
+Path=
+PrefersNonDefaultGPU=false
+SingleMainWindow=true
+StartupNotify=true
+Terminal=false
+TerminalOptions=
+Type=Application
+X-KDE-SubstituteUID=false
+X-KDE-Username=
+
+[Desktop Action NewChat]
+Exec=/home/steve/.local/lib/claude-work/claude-work --user-data-dir=/home/steve/.config/Claude-work --ozone-platform=x11 "claude://claude.ai/new?surface=chat&source=desktop_action"
+Name=New Chat
+
+[Desktop Action NewCode]
+Exec=/home/steve/.local/lib/claude-work/claude-work --user-data-dir=/home/steve/.config/Claude-work --ozone-platform=x11 "claude://code/new?source=desktop_action"
+Name=New Claude Code Session
