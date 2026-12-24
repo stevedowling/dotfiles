@@ -1,5 +1,27 @@
 [user]
-	name = Steve Dowling
+    name = Steve Dowling
+    email = steve@dowling.co.nz
+    signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN9byxXaF3W2MC0gjE0VQxSIOsGXbYCgaElkHr2ymou6
+
+[includeIf "gitdir:~/Repos/Particular/"]
+    path = ~/.gitconfig-particular
+
+[gpg]
+    format = ssh
+
+[gpg "ssh"]
+    program = /opt/1Password/op-ssh-sign
+
+[commit]
+    gpgsign = true
+
+[credential "https://github.com"]
+    helper =
+    helper = !/usr/bin/gh auth git-credential
+
+[credential "https://gist.github.com"]
+    helper =
+    helper = !/usr/bin/gh auth git-credential
 
 [include]
     path = ~/.gitconfig.local
