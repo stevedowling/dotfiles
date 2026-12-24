@@ -37,3 +37,39 @@ sudo install -Dm644 "$here/claude-work-refresh.hook" /etc/pacman.d/hooks/claude-
 if command -v kbuildsycoca6 >/dev/null; then
     kbuildsycoca6
 fi
+
+# Claude Work's window reports the same class as the personal one, so KDE shows
+# the stock icon and name. This KWin rule ties it to claude-work.desktop.
+rules_file="${XDG_CONFIG_HOME:-$HOME/.config}/kwinrulesrc"
+id=2c93349b-2701-42a2-a946-58cc6adfb5f1
+
+if grep -qs '^desktopfile=claude-work$' "$rules_file"; then
+    echo "KWin rule already present"
+elif ! command -v kwriteconfig6 >/dev/null; then
+    echo "kwriteconfig6 not found: skipped the KWin rule for the icon" >&2
+else
+    if [[ -f $rules_file ]]; then
+        cp "$rules_file" "$rules_file.bak"
+    fi
+    set_key() { kwriteconfig6 --file "$rules_file" --group "$1" --key "$2" "$3"; }
+    set_key "$id" Description "Claude Work icon"
+    set_key "$id" wmclass "com.anthropic.claude com.anthropic.Claude"
+    set_key "$id" wmclasscomplete true
+    set_key "$id" wmclassmatch 1
+    set_key "$id" desktopfile claude-work
+    set_key "$id" desktopfilerule 2
+
+    # Current KWin finds the new group by itself. If the older "rules" list is
+    # still there, KWin deletes any rule missing from it, so add this one.
+    # Leave the list alone otherwise: it would override the newer "Order" key.
+    listed="$(kreadconfig6 --file "$rules_file" --group General --key rules)"
+    if [[ -n $listed ]]; then
+        listed="$listed,$id"
+        set_key General rules "$listed"
+        set_key General count "$(tr ',' '\n' <<<"$listed" | wc -l)"
+    fi
+
+    # This needs a running Plasma session, so it can fail over SSH.
+    qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 ||
+        echo "KWin rule added. It applies from the next login."
+fi
