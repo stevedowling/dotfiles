@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/lib/claude-desktop/*
+Target = usr/share/applications/com.anthropic.Claude.desktop
+
+[Action]
+Description = Refreshing Claude Work copy...
+When = PostTransaction
+Exec = /usr/bin/runuser -u steve -- /usr/local/bin/claude-work-refresh
