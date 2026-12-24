@@ -34,8 +34,9 @@ The work tree is the whole home folder.
    If git lists other files that would be overwritten, move those aside too and
    run `dots checkout` again. It changes nothing until there are no clashes.
 
-3. Put machine-specific settings from `~/.gitconfig.bak` (email, signing key)
-   in `~/.gitconfig.local`.
+3. Identity, signing and credential helpers are already in the repo. If
+   `~/.gitconfig.bak` has anything else this PC needs, put it in
+   `~/.gitconfig.local`.
 
 4. Turn on the gitleaks check:
 
@@ -73,6 +74,9 @@ A second Claude Desktop instance with its own login, data folder
    ```fish
    ~/.local/share/dotfiles-setup/claude-work/install.sh
    ```
+
+The installer also adds a KWin window rule. Without it, the Work window shows the
+stock icon and the name "Claude". Quit and reopen Claude Work after installing.
 
 If Claude Work is open during an update, the rebuild is skipped. Quit it and run
 `claude-work-refresh`.
